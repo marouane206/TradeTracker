@@ -13,18 +13,22 @@ import AuthLayout from '@/layouts/auth-layout';
 
 export default function ForgotPassword({ status }: { status?: string }) {
     return (
-        <AuthLayout title="Forgot password" description="Enter your email to receive a password reset link">
+        <AuthLayout 
+            title="Forgot password" 
+            description="Enter your email to receive a password reset link"
+            className="bg-[#121217]"
+        >
             <Head title="Forgot password" />
 
             {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
 
-            <div className="space-y-6">
+            <div className="space-y-6 bg-w">
                 <Form {...PasswordResetLinkController.store.form()}>
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="email">Email address</Label>
-                                <Input id="email" type="email" name="email" autoComplete="off" autoFocus placeholder="email@example.com" />
+                                <Input id="email" type="email" name="email" autoComplete="off" autoFocus placeholder="email@example.com" className="font-bold"/>
 
                                 <InputError message={errors.email} />
                             </div>

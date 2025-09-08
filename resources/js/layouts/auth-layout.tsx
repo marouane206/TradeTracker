@@ -1,8 +1,21 @@
 import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout';
 
-export default function AuthLayout({ children, title, description, ...props }: { children: React.ReactNode; title: string; description: string }) {
+interface AuthLayoutProps {
+    children: React.ReactNode;
+    title: string;
+    description: string;
+    hideLogo?: boolean;
+    className?: string;
+}
+
+export default function AuthLayout({ children, title, description, hideLogo, className = '' }: AuthLayoutProps) {
     return (
-        <AuthLayoutTemplate title={title} description={description} {...props}>
+        <AuthLayoutTemplate 
+            title={title} 
+            description={description} 
+            hideLogo={hideLogo}
+            className={className}
+        >
             {children}
         </AuthLayoutTemplate>
     );

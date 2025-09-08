@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Link } from '@inertiajs/react';
 
 export function SignupForm({
   className,
@@ -19,37 +20,39 @@ export function SignupForm({
         
         <div className="grid gap-4">
            <div className="flex items-center gap-5">
+        
                 <div className="grid gap-3">
                     <label htmlFor="first-name">First Name</label>
-                    <Input id="first-name" type="text" placeholder="First Name" required className="py-5 font-bold"/>
+                    <Input id="first-name" name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold"/>
                 </div>
 
                 <div className="grid gap-3">
                     <label htmlFor="last-name">Last Name</label>
-                    <Input id="last-name" type="text" placeholder="Last Name" required className="py-5 font-bold"/>
+                    <Input id="last-name" name="last-name" type="text" placeholder="Last Name" required className="py-5 font-bold"/>
                 </div>
+
            </div>
 
             <div className="grid gap-3">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
+                <Input id="email" name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
             </div>
 
             <div className="grid gap-3">
                 <div className="flex items-center">
                         <Label htmlFor="password">Password</Label>
-                        <a href="#" className="ml-auto text-sm underline-offset-4 hover:underline">
-                        Forgot your password?
-                        </a>
+                        <Link href="/forgot-password" className="ml-auto text-sm underline-offset-4 hover:underline">
+                          Forgot your password?
+                        </Link>
                 </div>
-                <Input id="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
+                <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
             </div>
 
             <div className="grid gap-3">
                 <div className="flex items-center">
                         <Label htmlFor="password-confirmation">Password Confirmation</Label>        
                 </div>
-                <Input id="password" type="password" required placeholder="Password Confirmation" className="py-5 font-bold"/>
+                <Input id="password-confirmation" type="password" name ="password-confirmation" required placeholder="Password Confirmation" className="py-5 font-bold"/>
             </div>
 
             <Button type="submit" className="w-full cursor-pointer">
@@ -76,13 +79,14 @@ export function SignupForm({
                     </svg>
                     <span className="ml-2">Sign up with Google</span>
             </Button>
+
         </div>
 
         <div className="text-center text-sm">
             Already have an account ?&nbsp;
-            <a href="/login" className="underline underline-offset-4">
+            <Link href="/login" className="underline underline-offset-4">
                 Log in
-            </a>
+            </Link>
         </div>
     </form>
   )

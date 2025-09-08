@@ -1,35 +1,55 @@
-// j'ai créé cette fichier🎃
+// Importation des composants nécessaires
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Link } from '@inertiajs/react';
 
+// Définition du composant LoginForm avec ses propriétés
 export function LoginForm({
-  className,
-  ...props
+  className,  // Permet de personnaliser les classes CSS du formulaire
+  ...props    // Toutes les autres propriétés HTML du formulaire
 }: React.ComponentProps<"form">) {
+  // Gestionnaire de soumission du formulaire
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();  // Empêche le rechargement de la page
+    
+    // Récupération des données du formulaire
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData);
+    
+    // Ici, on pourrait faire un appel API pour l'authentification
+    console.log('Tentative de connexion avec:', data);
+    
+    // Pour le moment, on se contente d'empêcher le rechargement de la page
+    // qui causait l'écran noir
+  };
+
+  // Rendu du formulaire
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props}>
+    // Formulaire avec gestionnaire de soumission et classes CSS
+    <form onSubmit={handleSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+      {/* En-tête du formulaire */}
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-2xl font-bold">Welcome back !</h1>
+        <h1 className="text-2xl font-bold">Welcome back!</h1>
         <p className="text-muted-foreground text-sm text-balance">
-          Enter your Credentials to access your account
+          Enter your credentials to access your account
         </p>
       </div>
       <div className="grid gap-6">
         <div className="grid gap-3">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
+          <Input id="email" name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
         </div>
 
         <div className="grid gap-3">
           <div className="flex items-center">
-            <Label htmlFor="password">Password</Label>
-            <a href="#" className="ml-auto text-sm underline-offset-4 hover:underline">
-              Forgot your password?
-            </a>
+              <Label htmlFor="password">Password</Label>
+              <Link href="/forgot-password" className="ml-auto text-sm underline-offset-4 hover:underline">
+                Forgot your password?
+              </Link>
           </div>
-          <Input id="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
+          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
         </div>
 
         <Button type="submit" className="w-full cursor-pointer">
