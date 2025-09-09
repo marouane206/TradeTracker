@@ -10,7 +10,7 @@ export function SignupForm({
   ...props
 }: React.ComponentProps<"form">) {
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props}>
+    <form  autoComplete="off" className={cn("flex flex-col gap-6", className)} {...props}>
         <div className="flex flex-col items-center gap-2 text-center">
             <h1 className="text-2xl font-bold">Step Into the Future !</h1>
             <p className="text-muted-foreground text-sm text-balance">
@@ -23,19 +23,19 @@ export function SignupForm({
         
                 <div className="grid gap-3">
                     <label htmlFor="first-name">First Name</label>
-                    <Input id="first-name" name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold"/>
+                    <Input id="first-name"  name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold shadow-amber-50" />
                 </div>
 
                 <div className="grid gap-3">
                     <label htmlFor="last-name">Last Name</label>
-                    <Input id="last-name" name="last-name" type="text" placeholder="Last Name" required className="py-5 font-bold"/>
+                    <Input id="last-name" name="last-name" type="text" placeholder="Last Name" required className="py-5 font-bold shadow-amber-50"/>
                 </div>
 
            </div>
 
             <div className="grid gap-3">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
+                <Input id="email" name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold shadow-amber-50"/>
             </div>
 
             <div className="grid gap-3">
@@ -45,14 +45,14 @@ export function SignupForm({
                           Forgot your password?
                         </Link>
                 </div>
-                <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
+                <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
             </div>
 
             <div className="grid gap-3">
                 <div className="flex items-center">
                         <Label htmlFor="password-confirmation">Password Confirmation</Label>        
                 </div>
-                <Input id="password-confirmation" type="password" name ="password-confirmation" required placeholder="Password Confirmation" className="py-5 font-bold"/>
+                <Input id="password-confirmation" type="password" name ="password-confirmation" required placeholder="Password Confirmation" className="py-5 font-bold  shadow-amber-50"/>
             </div>
 
             <Button type="submit" className="w-full cursor-pointer">

@@ -28,7 +28,7 @@ export function LoginForm({
   // Rendu du formulaire
   return (
     // Formulaire avec gestionnaire de soumission et classes CSS
-    <form onSubmit={handleSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+    <form autoComplete="off" onSubmit={handleSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
       {/* En-tête du formulaire */}
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-2xl font-bold">Welcome back!</h1>
@@ -39,7 +39,7 @@ export function LoginForm({
       <div className="grid gap-6">
         <div className="grid gap-3">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
+          <Input id="email"  name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold shadow-amber-50"/>
         </div>
 
         <div className="grid gap-3">
@@ -49,7 +49,7 @@ export function LoginForm({
                 Forgot your password?
               </Link>
           </div>
-          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
+          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
         </div>
 
         <Button type="submit" className="w-full cursor-pointer">
