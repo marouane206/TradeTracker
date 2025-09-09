@@ -20,15 +20,17 @@ export function LoginForm({
     
     // Ici, on pourrait faire un appel API pour l'authentification
     console.log('Tentative de connexion avec:', data);
-    
-    // Pour le moment, on se contente d'empêcher le rechargement de la page
-    // qui causait l'écran noir
   };
 
   // Rendu du formulaire
   return (
     // Formulaire avec gestionnaire de soumission et classes CSS
-    <form autoComplete="off" onSubmit={handleSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+    <form 
+      autoComplete="off" 
+      onSubmit={handleSubmit} 
+      className={cn("flex flex-col gap-6", className)} 
+      {...props}
+    >
       {/* En-tête du formulaire */}
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-2xl font-bold">Welcome back!</h1>
@@ -39,17 +41,36 @@ export function LoginForm({
       <div className="grid gap-6">
         <div className="grid gap-3">
           <Label htmlFor="email">Email</Label>
-          <Input id="email"  name="email" type="email" placeholder="m@example.com" autoComplete="off"  required className="py-5 font-bold shadow-amber-50"/>
+          <Input 
+            id="email"  
+            name="email" 
+            type="email" 
+            placeholder="m@example.com" 
+            autoComplete="off"   // 🔒 stop autofill
+            required 
+            className="py-5 font-bold shadow-amber-50"
+          />
         </div>
 
         <div className="grid gap-3">
           <div className="flex items-center">
               <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" autoComplete="off" className="ml-auto text-sm underline-offset-4 hover:underline">
+              <Link 
+                href="/forgot-password" 
+                className="ml-auto text-sm underline-offset-4 hover:underline"
+              >
                 Forgot your password?
               </Link>
           </div>
-          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
+          <Input 
+            id="password" 
+            name="password" 
+            type="password" 
+            required 
+            placeholder="Password" 
+            autoComplete="new-password"   // 🔒 prevents autofill
+            className="py-5 font-bold shadow-amber-50"
+          />
         </div>
 
         <Button type="submit" className="w-full cursor-pointer">
