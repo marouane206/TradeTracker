@@ -39,7 +39,7 @@ export function LoginForm({
       <div className="grid gap-6">
         <div className="grid gap-3">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold"/>
+          <Input id="email"  name="email" type="email" placeholder="m@example.com" required className="py-5 font-bold shadow-amber-50"/>
         </div>
 
         <div className="grid gap-3">
@@ -49,7 +49,7 @@ export function LoginForm({
                 Forgot your password?
               </Link>
           </div>
-          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold"/>
+          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
         </div>
 
         <Button type="submit" className="w-full cursor-pointer">

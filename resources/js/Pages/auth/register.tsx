@@ -5,7 +5,7 @@ import {SignupForm} from "@/components/signup-form"
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-svh lg:grid-cols-2" style={{backgroundColor:"#121217"}}>
+    <div className="grid min-h-svh lg:grid-cols-2 bg-[#121217] select-none">
         <div className="flex flex-col gap-4 p-6 md:p-10">
             <div className="flex justify-between items-center">
                 <a href="/" className="flex items-center font-bold">
