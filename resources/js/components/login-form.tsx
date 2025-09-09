@@ -45,11 +45,11 @@ export function LoginForm({
         <div className="grid gap-3">
           <div className="flex items-center">
               <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" autoComplete="off" className="ml-auto text-sm underline-offset-4 hover:underline">
+              <Link href="/forgot-password" className="ml-auto text-sm underline-offset-4 hover:underline">
                 Forgot your password?
               </Link>
           </div>
-          <Input id="password" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
+          <Input id="password" name="password" type="password" required placeholder="Password"  autoComplete="new-password" className="py-5 font-bold  shadow-amber-50"/>
         </div>
 
         <Button type="submit" className="w-full cursor-pointer">

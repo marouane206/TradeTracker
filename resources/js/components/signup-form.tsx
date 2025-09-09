@@ -23,7 +23,7 @@ export function SignupForm({
         
                 <div className="grid gap-3">
                     <label htmlFor="first-name">First Name</label>
-                    <Input id="first-name"  name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold shadow-amber-50" />
+                    <Input id="first-name"  name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold shadow-amber-50"/>
                 </div>
 
                 <div className="grid gap-3">
@@ -45,7 +45,7 @@ export function SignupForm({
                           Forgot your password?
                         </Link>
                 </div>
-                <Input id="password" autoComplete="off" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
+                <Input id="password" autoComplete="new-password" name="password" type="password" required placeholder="Password" className="py-5 font-bold  shadow-amber-50"/>
             </div>
 
             <div className="grid gap-3">
