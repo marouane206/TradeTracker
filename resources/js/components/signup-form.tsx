@@ -10,7 +10,7 @@ export function SignupForm({
   ...props
 }: React.ComponentProps<"form">) {
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props}>
+    <form  autoComplete="off" className={cn("flex flex-col gap-6", className)} {...props}>
         <div className="flex flex-col items-center gap-2 text-center">
             <h1 className="text-2xl font-bold">Step Into the Future !</h1>
             <p className="text-muted-foreground text-sm text-balance">
@@ -23,7 +23,7 @@ export function SignupForm({
         
                 <div className="grid gap-3">
                     <label htmlFor="first-name">First Name</label>
-                    <Input id="first-name"  name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold shadow-amber-50"/>
+                    <Input id="first-name"  name="first-name" type="text" placeholder="First Name" required className="py-5 font-bold shadow-amber-50" />
                 </div>
 
                 <div className="grid gap-3">

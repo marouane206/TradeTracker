@@ -28,7 +28,7 @@ export function LoginForm({
   // Rendu du formulaire
   return (
     // Formulaire avec gestionnaire de soumission et classes CSS
-    <form onSubmit={handleSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+    <form autoComplete="off" onSubmit={handleSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
       {/* En-tête du formulaire */}
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-2xl font-bold">Welcome back!</h1>
